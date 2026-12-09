@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="扮演小史官，走访四座城池，收集历史线索，完成你的三国图册。">
+  <title>三国寻城记 · 历史小达人</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#journey" aria-label="历史小达人 · 返回旅程">
+        <span class="brand-seal" aria-hidden="true">史</span>
+        <span>历史小达人</span>
+      </a>
+      <button class="journal-button" type="button" id="open-journal">
+        <span class="icon-book" aria-hidden="true"></span>
+        <span>我的图册</span>
+        <span id="journal-count" class="journal-count" aria-label="已收录 0 座城池">0/4</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell" id="journey">
+    <div id="game" class="game"></div>
+    <noscript><p>请在浏览器设置中启用 JavaScript，即可开始寻城。</p></noscript>
+
+    <section class="route" aria-labelledby="route-title">
+      <div class="route-heading">
+        <div>
+          <div class="route-kicker"><span aria-hidden="true"></span> 从汉末到三国鼎立</div>
+          <h2 id="route-title">寻城路线</h2>
+        </div>
+        <div class="route-progress">
+          <span id="progress-label">已通关 0 / 4</span>
+          <progress id="route-progress" max="4" value="0" aria-label="城池通关进度"></progress>
+        </div>
+      </div>
+      <ol class="city-list" id="city-list"></ol>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>图册内附史料出处</span>
+  </footer>
+
+  <dialog id="journal" aria-labelledby="journal-title">
+    <div class="dialog-heading">
+      <div>
+        <h2 id="journal-title">三国城池图册</h2>
+        <p id="journal-summary"></p>
+      </div>
+      <form method="dialog"><button class="close-button" aria-label="关闭图册" autofocus>×</button></form>
+    </div>
+    <div id="journal-pages" class="journal-pages"></div>
+  </dialog>
+</body>
+</html>
